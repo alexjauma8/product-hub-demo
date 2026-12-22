@@ -1,39 +1,35 @@
 # Product Hub demo
 
-One place to run the product work of a travel company: supplier rates, new products, portfolio, contacts and the automations behind them.
+One place to run the product work of a travel company: rates, new products, portfolio, database and the automations behind them.
 
-**This is only a demo.** The company, people, suppliers and figures are invented. It was built from scratch and is not connected to any real system.
+**This is only a demo.** The company, people, suppliers and numbers are invented, and it is not connected to any real system.
 
 ## How it works
 
-Every page explains three things: **what comes in, what the automation does and what a person decides.**
+Every page opens with the same three steps: **what comes in, what the automation does and what a person decides.**
 
 | Page | What it is for | Try this |
 |---|---|---|
-| Home | Shows what needs a decision | Click a number |
-| Week | One list of tasks per week | Tick off a task |
-| New rates | Compares new supplier prices with current ones | Approve a price |
-| Partner company rates | Reuses the rates process for other companies | Compare progress |
-| New product pipeline | Takes ideas from first contact to publication | Move an idea forward |
-| Database | Keeps one source of data for every page | See which page uses what |
-| Portfolio | Shows the mix of products by region | Choose a region |
-| Accommodation | Finds strong sellers with a low commission | Change the target |
-| Restaurants | Checks which places are still open | Review a flagged place |
-| Contact clean-up | Suggests outdated contacts | Approve a removal |
-| Media | Shows missing photos and videos | Find what is missing |
-| Meeting points | Finds experiences with no clear starting point | Spot the gap |
-| Automations | Lists each routine and its human check | Read the last column |
+| Home | The numbers of the day | Open the process map |
+| Week | One task per process, with a Friday report | Tick a task, then open the report |
+| New rates | The yearly price update | Approve a price or draft a question |
+| Partner company rates | The same process for other companies | Switch company |
+| New product pipeline | From first contact to a published product | Move an idea forward |
+| Database | One source of data for every page | Approve a contact removal |
+| Portfolio | An interactive map of products | Click a region |
+| Accommodation | Commissions, rate years and sales | Change the target in the action plan |
+| Restaurants | A monthly check for closures | Keep or remove a place |
+| Media | Missing videos and photos to replace | Compare best sellers |
+| Meeting points | Where each experience starts | Find the missing one |
+| Automations | What runs, when, and its limits | Read the rules |
 
-## Open it
+## Open it on your computer
 
-Download `index.html` and open it in a browser. There is nothing to install. Changes reset when you reload the page.
+1. Click the green **Code** button, then **Download ZIP**.
+2. Unzip it and open `index.html`.
 
-## The idea behind it
-
-Product work is often spread across inboxes, spreadsheets and a CRM. The hub brings it together, lets automations handle repetitive steps and leaves decisions to people.
-
-In this demo the automations are only described. They do not run. For a working example of one step, see [supplier-rates-review](https://github.com/alexjauma8/supplier-rates-review).
+There is nothing to install. Changes reset when you reload the page. The automations are described here, but they do not run. For a working example of one step, see [supplier-rates-review](https://github.com/alexjauma8/supplier-rates-review).
 
 ## About
 
-I'm Alejandro, a tourism product manager who designs AI workflows. I built this demo with Claude.
+I'm Alejandro, a tourism product manager who designs AI workflows. I built this demo with Claude. Map shapes come from [Natural Earth](https://www.naturalearthdata.com/) (public domain).
