@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Hub – demo</title>
+<style>
+:root{--ink:#0d0d0d;--soft:#5b5e63;--line:#cfd1d5;--bg:#e9eaec;--card:#fff;--sea:#b83a00;--tint:#eeeff1;--coral:#9c3100;--sand:#ffe9dd}
+*{box-sizing:border-box}
+:root{accent-color:var(--sea)}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #e39a5b;outline-offset:2px}
+.note{background:var(--sand);padding:8px 20px;font-size:14px;text-align:center}
+.app{display:grid;grid-template-columns:216px 1fr;min-height:calc(100vh - 37px)}
+nav{background:var(--ink);padding:20px 12px}
+nav strong{display:block;color:#fff;font-size:19px;padding:0 10px 14px}
+nav button{display:flex;justify-content:space-between;width:100%;padding:9px 10px;margin-bottom:2px;border:0;border-radius:7px;border-left:3px solid transparent;background:none;color:#c9cbcf;text-align:left}
+nav button:hover{background:#1f2124}
+nav button[aria-current]{background:#1f2124;color:#fff;font-weight:600;border-left-color:#ff4f00}
+main{padding:26px 30px 50px;min-width:0;max-width:1180px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:17px;margin:0 0 10px}
+p{margin:0 0 10px}
+.lead{color:var(--soft);max-width:65ch;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:18px}
+.stat{text-align:left}
+.stat b{display:block;font-size:30px;line-height:1.2}
+button.stat:hover{border-color:var(--sea)}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:13px;background:var(--tint);color:var(--ink);white-space:nowrap}
+.tag.warn{background:var(--sand);color:var(--coral)}
+.btn{border:1px solid var(--sea);background:var(--sea);color:#fff;border-radius:7px;padding:6px 12px}
+.btn.alt{background:none;color:var(--sea)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar input,.bar select{padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.lanes{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(200px,1fr));overflow-x:auto}
+.lane{background:#dcdee1;border-radius:10px;padding:12px}
+.lane .card{padding:12px;margin-bottom:10px}
+.lane small,.muted{color:var(--soft)}
+.task{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.task input{width:18px;height:18px;margin-top:2px;}
+.done{text-decoration:line-through;color:var(--soft)}
+.map{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.map button{border:1px solid var(--line);border-radius:9px;background:#fff;padding:14px 10px;min-height:76px}
+.map button[aria-pressed=true]{background:var(--sea);color:#fff}
+.map b{display:block;font-size:20px}
+.meter{height:10px;border-radius:5px;background:var(--tint);margin:4px 0 12px}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--sea)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:6px 22px;border-left:4px solid #ff4f00;margin-bottom:20px}
+.how h2{grid-column:1/-1;margin:0}
+.how p{margin:0;font-size:14px}
+@media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}nav{display:flex;overflow-x:auto;padding:10px}nav strong{display:none}nav button{width:auto;white-space:nowrap;gap:8px}main{padding:20px 16px 40px}}
+</style>
+</head>
+<body>
+<div class="note"><b>Demo only.</b> The company, people, suppliers and figures are all invented.</div>
+<div class="app"><nav aria-label="Processes"></nav><main tabindex="-1"></main></div>
+<script>
+// Invented data. Changes stay in memory and reset when the page reloads.
+var tasks=[
+ {t:"Reply to Blue Wave Boats about child prices",who:"Marta Leal",s:"Today"},
+ {t:"Review texts for the new pottery workshop",who:"Hugo Prado",s:"Today"},
+ {t:"Send the weekly product summary",who:"Marta Leal",s:"This week"},
+ {t:"Confirm opening dates with Hotel Miradouro Azul",who:"Inês Duarte",s:"Waiting"},
+ {t:"Choose photos for the vineyard picnic",who:"Hugo Prado",s:"This week"}];
+var rates=[
+ {n:"Blue Wave Boats",k:"Experience",s:"To review",p:"320 → 340 EUR",x:"6% higher than last year"},
+ {n:"Casa da Sal Cooking",k:"Experience",s:"To review",p:"150 → 155 EUR",x:"VAT has been added"},
+ {n:"Hotel Miradouro Azul",k:"Hotel",s:"Requested",p:"–",x:"Asked 6 days ago"},
+ {n:"Vale Verde Wines",k:"Experience",s:"Updated",p:"210 → 210 EUR",x:"No change"},
+ {n:"Quinta do Pinhal Alto",k:"Hotel",s:"Requested",p:"–",x:"Follow-up due tomorrow"},
+ {n:"Trilho Norte Hikes",k:"Experience",s:"Updated",p:"95 → 98 EUR",x:"Valid all year"}];
+var lanes=["New supplier","To validate","To create","Published"];
+var products=[
+ {n:"Pottery morning",w:"Lisbon area",l:2,x:"Adds a workshop to a region with few"},
+ {n:"Vineyard picnic",w:"Alentejo",l:1,x:"Second option for a popular experience"},
+ {n:"Lighthouse e-bike tour",w:"Algarve",l:0,x:"Similar to an existing product"},
+ {n:"Hidden courtyards walk",w:"Porto & North",l:3,x:"First private version"},
+ {n:"Island cheese tasting",w:"Azores",l:0,x:"Waiting for photos"}];
+var regions=[["Porto & North",46,18,28],["Centre",24,9,15],["Azores",19,7,12],["Lisbon area",61,25,36],["Alentejo",28,12,16],["Madeira",22,8,14],["Algarve",37,20,17]];
+var hotels=[["Hotel Miradouro Azul","Lisbon area",42,12],["Quinta do Pinhal Alto","Porto & North",35,18],["Casa das Marés","Algarve",31,10],["Herdade da Lua Nova","Alentejo",17,20],["Solar das Camélias","Centre",9,14]];
+var food=[["Tasca do Farol","Algarve","Open",""],["Mesa Nove","Lisbon area","Check","Listed as temporarily closed"],["O Alpendre Verde","Alentejo","Open",""],["Cais 27","Porto & North","Check","No recent information found"]];
+var contacts=[["Rita Valverde","Blue Wave Boats","Address no longer works"],["Tomás Quintela","Casa da Sal Cooking","No emails for 14 months"],["Info inbox","Vale Verde Wines","Duplicate contact"]];
+var media=[["Pottery morning","Photos ready","Video requested"],["Vineyard picnic","Photos missing","Not requested"],["Hidden courtyards walk","Photos ready","Video in editing"]];
+var autos=[["Read supplier replies","Twice a day","Finds new rates and flags missing details","Prices are approved by a person"],["Prepare new products","Twice a week","Drafts texts and collects photos","Products stay hidden until reviewed"],["Refresh the database","Every morning","Updates products and suppliers","Reads only"],["Check restaurants","Monthly","Looks for closures","A person decides what to remove"],["Clean contacts","Every week","Suggests outdated contacts","Removals need approval"],["Weekly summary","End of the week","Drafts the report","Sent by a person"]];
+var partners=[["Kyma Blue Travel","Greece",24,15],["Jadro Lane Tours","Croatia",18,6]];
+var base=[["Products","Hotels and experiences, with region, status and sales","Portfolio, Accommodation, Media"],["Suppliers","Contacts, contract year and rate status","New rates, Contact clean-up"],["Restaurants","Location and whether they are still open","Restaurants"],["History","What was added, removed or changed in each update","Checks and reports"]];
+var meet=[["Hidden courtyards walk","Main square, by the fountain","Complete"],["Vineyard picnic","Hotel pick-up","Complete"],["Pottery morning","","Missing"]];
+var order=["today","tasks","rates","partners","products","database","portfolio","hotels","restaurants","contacts","media","meeting","autos"];
+// For each page: what comes in, what the automation does, what a person decides.
+var how={
+today:["Numbers from every other page.","Counts what is open and puts the urgent items first.","Where to start the day."],
+tasks:["Emails, mentions and tasks added by hand.","Groups related messages into one task and carries unfinished ones forward.","What is urgent and when a task is finished."],
+rates:["Supplier emails and rate sheets for next year.","Finds the new prices, compares them with the current ones and flags missing details.","Whether each new price is right."],
+partners:["Rates for companies in the same group.","Follows the same steps, but keeps each company's suppliers and inbox separate.","When each company's rates are ready."],
+products:["Offers from new suppliers.","Checks for similar products, then drafts texts and collects photos.","Which ideas to approve and publish."],
+database:["The product catalog and the supplier CRM.","Copies both into one shared source every morning, so every page shows the same data.","Corrections, always made in the original system."],
+portfolio:["Products from the database.","Counts hotels and experiences in each region.","Which regions need new products."],
+hotels:["Contracted commissions and yearly bookings.","Lists strong sellers with a low commission first.","Which hotels to renegotiate with."],
+restaurants:["The restaurant list and public map listings.","Checks once a month whether each place is still open.","Which restaurants to keep."],
+contacts:["CRM contacts and recent email history.","Suggests contacts that are inactive, duplicated or no longer work.","Every removal."],
+media:["Photos and videos linked to each product.","Shows what is missing.","Which photos to use and which videos to request."],
+meeting:["Addresses and notes for each experience.","Finds experiences with no clear starting point.","The final meeting point, confirmed with the supplier."],
+autos:["A schedule and written instructions.","Runs each routine and reports what it did.","What each automation may do alone and what needs approval."]};
+var region=3,target=15,rateFilter="All",search="",page="today";
+
+function tag(t,warn){return '<span class="tag'+(warn?' warn':'')+'">'+t+'</span>'}
+function head(t,l){return '<h1>'+t+'</h1><p class="lead">'+l+'</p>'}
+function table(h,rows){return '<div class="card scroll"><table><thead><tr>'+h.map(function(x){return '<th scope="col">'+x+'</th>'}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
+function btn(act,i,label,alt){return '<button class="btn'+(alt?' alt':'')+'" data-act="'+act+'" data-i="'+i+'">'+label+'</button>'}
+function count(a,f){return a.filter(f).length}
+function review(){return count(rates,function(r){return r.s==="To review"})}
+function open(){return count(tasks,function(t){return !t.d})}
+function waiting(){return count(products,function(p){return p.l===1})}
+function checks(){return count(food,function(f){return f[2]==="Check"})}
+function taskList(list){return list.map(function(t){var i=tasks.indexOf(t);return '<label class="task"><input type="checkbox" data-task="'+i+'"'+(t.d?' checked':'')+'><span class="'+(t.d?'done':'')+'">'+t.t+'<br><small class="muted">'+t.who+'</small></span></label>'}).join("")||'<p class="muted">Nothing here.</p>'}
+
+var pages={
+partners:["Partner company rates",null,function(){return head("Partner company rates","The same rates process, reused for other companies in the group.")+table(["Company","Destination","Suppliers asked","Replies","Progress"],partners.map(function(p){var v=Math.round(p[3]/p[2]*100);return [p[0],p[1],p[2],p[3],'<div class="meter"><i style="width:'+v+'%"></i></div>'+v+'%']}))}],
+database:["Database",null,function(){return head("Database","One source of data behind every page.")+table(["Table","What it holds","Used by"],base)}],
+meeting:["Meeting points",null,function(){return head("Meeting points","Where each experience starts.")+table(["Experience","Meeting point","Status"],meet.map(function(m){return [m[0],m[1]||"Not confirmed",tag(m[2],m[2]==="Missing")]}))}],
+today:["Home",null,function(){
+ var s=[["rates",review(),"rates to review"],["products",waiting(),"products to validate"],["tasks",open(),"open tasks"],["restaurants",checks(),"restaurants to check"]];
+ return head("Home","What needs a decision, across every process.")+'<div class="grid">'+s.map(function(x){return '<button class="card stat" data-go="'+x[0]+'"><b>'+x[1]+'</b>'+x[2]+'</button>'}).join("")+'</div><div class="two"><section class="card"><h2>Do first</h2>'+taskList(tasks.filter(function(t){return t.s==="Today"}))+'</section><section class="card"><h2>Next automations</h2>'+autos.slice(0,3).map(function(a){return '<p><b>'+a[0]+'</b><br><span class="muted">'+a[1]+'</span></p>'}).join("")+'</section></div>'}],
+tasks:["Week",open,function(){return head("Week","One list per week. Anything unfinished moves to the next one.")+'<div class="two">'+["Today","This week","Waiting"].map(function(s){return '<section class="card"><h2>'+s+'</h2>'+taskList(tasks.filter(function(t){return t.s===s}))+'</section>'}).join("")+'</div>'}],
+rates:["New rates",review,function(){
+ var list=rates.filter(function(r){return (rateFilter==="All"||r.s===rateFilter)&&r.n.toLowerCase().indexOf(search.toLowerCase())>-1});
+ return head("New rates","New rates are read from emails and compared with current prices. A person approves each change.")+'<div class="bar"><input id="q" aria-label="Search suppliers" placeholder="Search suppliers" value="'+search.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><select id="f" aria-label="Filter by status">'+["All","Requested","To review","Updated"].map(function(o){return '<option'+(o===rateFilter?' selected':'')+'>'+o+'</option>'}).join("")+'</select></div>'+(list.length?table(["Supplier","Type","Status","Price","Notes",""],list.map(function(r){return [r.n,r.k,tag(r.s,r.s==="To review"),r.p,r.x,r.s==="To review"?btn("rate",rates.indexOf(r),"Approve"):""]})):'<p>No suppliers match. Try another search or status.</p>')}],
+products:["New product pipeline",waiting,function(){return head("New product pipeline","Every idea follows the same path, from first contact to publication.")+'<div class="lanes">'+lanes.map(function(l,k){return '<section class="lane"><h2>'+l+'</h2>'+products.filter(function(p){return p.l===k}).map(function(p){var i=products.indexOf(p);return '<div class="card"><b>'+p.n+'</b><br><small>'+p.w+'</small><p>'+p.x+'</p>'+(k<3?btn("move",i,["Send to validation","Approve idea","Publish"][k],true):"")+'</div>'}).join("")+'</section>'}).join("")+'</div>'}],
+portfolio:["Portfolio",null,function(){
+ var r=regions[region];function m(l,v){return l+' <b>'+v+'</b><div class="meter"><i style="width:'+Math.round(v/r[1]*100)+'%"></i></div>'}
+ return head("Portfolio","Choose a region to see its mix and spot gaps.")+'<div class="two"><div class="map">'+regions.map(function(x,i){return '<button data-act="region" data-i="'+i+'" aria-pressed="'+(i===region)+'"><b>'+x[1]+'</b>'+x[0]+'</button>'}).join("")+'</div><section class="card"><h2>'+r[0]+'</h2>'+m("Hotels",r[2])+m("Experiences",r[3])+'</section></div>'}],
+hotels:["Accommodation",null,function(){
+ var list=hotels.slice().sort(function(a,b){return (a[3]>=target)-(b[3]>=target)||b[2]-a[2]});
+ return head("Accommodation","Strong sellers below the target commission come first.")+'<div class="bar"><label for="target">Target commission</label><input id="target" type="range" min="8" max="22" value="'+target+'"><b>'+target+'%</b></div>'+table(["Hotel","Region","Bookings","Commission","Action"],list.map(function(h){return [h[0],h[1],h[2],h[3]+"%",h[3]<target?tag("Renegotiate",true):tag("On target")]}))}],
+restaurants:["Restaurants",checks,function(){return head("Restaurants","A monthly check finds places that may have closed.")+table(["Restaurant","Region","Status","Notes",""],food.map(function(f,i){return [f[0],f[1],tag(f[2],f[2]==="Check"),f[3],f[2]==="Check"?btn("food",i,"Mark as open",true):""]}))}],
+contacts:["Contact clean-up",function(){return contacts.length},function(){return head("Contact clean-up","Outdated supplier contacts are suggested, then removed only with approval.")+(contacts.length?table(["Contact","Supplier","Reason",""],contacts.map(function(c,i){return c.concat(btn("contact",i,"Approve removal",true))})):'<p>All contacts are up to date.</p>')}],
+media:["Media",null,function(){return head("Media","See what each product still needs before it is published.")+table(["Product","Photos","Video"],media.map(function(m){return [m[0],tag(m[1],m[1]==="Photos missing"),m[2]]}))}],
+autos:["Automations",null,function(){return head("Automations","What runs, when it runs and where a person stays in control.")+table(["Automation","When","What it does","Human check"],autos)}]};
+
+function nav(){document.querySelector("nav").innerHTML='<strong>Product Hub</strong>'+order.map(function(k){var c=pages[k][1]?pages[k][1]():0;return '<button data-go="'+k+'"'+(k===page?' aria-current="page"':'')+'><span>'+pages[k][0]+'</span>'+(c?'<span>'+c+'</span>':'')+'</button>'}).join("")}
+function draw(){
+ var h=how[page],box='<section class="card how"><h2>How it works</h2><p><b>What comes in</b><br>'+h[0]+'</p><p><b>What the automation does</b><br>'+h[1]+'</p><p><b>What a person decides</b><br>'+h[2]+'</p></section>';
+ nav();document.querySelector("main").innerHTML=pages[page][2]().replace("</p>",function(x){return x+box});
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.go){page=b.dataset.go;draw();document.querySelector("main").focus();window.scrollTo(0,0);return}
+ var i=+b.dataset.i,a=b.dataset.act;
+ if(a==="rate"){rates[i].s="Updated";rates[i].x="Approved by a person"}
+ if(a==="move"){products[i].l++}
+ if(a==="region"){region=i}
+ if(a==="food"){food[i][2]="Open";food[i][3]="Confirmed by a person"}
+ if(a==="contact"){contacts.splice(i,1)}
+ draw();
+ if(a==="region")document.querySelector('[data-act="region"][data-i="'+i+'"]').focus();else document.querySelector("main").focus();
+});
+document.addEventListener("change",function(e){
+ if(e.target.dataset.task){var i=e.target.dataset.task;tasks[i].d=e.target.checked;draw();document.querySelector('[data-task="'+i+'"]').focus()}
+ if(e.target.id==="f"){rateFilter=e.target.value;draw();document.getElementById("f").focus()}
+});
+document.addEventListener("input",function(e){
+ var id=e.target.id;
+ if(id==="q"){var at=e.target.selectionStart;search=e.target.value;draw();var q=document.getElementById("q");q.focus();q.setSelectionRange(at,at)}
+ if(id==="target"){target=+e.target.value;draw();document.getElementById("target").focus()}
+});
+draw();
+</script>
+</body>
+</html>
